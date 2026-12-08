@@ -1,0 +1,46 @@
+
+#include <NewPing.h>
+
+#define TRIGGER_PIN  7  
+#define ECHO_PIN     8  
+#define MAX_DISTANCE 200 
+#define DISTANCE 15
+
+
+NewPing sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);
+int cur_distance;
+
+void setup() {
+  pinMode(TRIGGER_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(4, OUTPUT);
+  Serial.begin(9600);
+  pinMode(12, OUTPUT); //Motor A
+  pinMode(13, OUTPUT); //Motor B
+}
+
+
+void loop() {
+  cur_distance = sonar.ping_cm();
+  delay(50);
+  if(cur_distance <= DISTANCE){
+    Serial.println("Too Close!! Distance < 15");
+    Serial.println(cur_distance);
+    delay(1000);
+   if(cur_distance>15) Forward();
+  delay(2000);
+  Serial.println("End of Loop");
+  } 
+  else {
+    Serial.println("Current Distance:");
+    Serial.println(cur_distance);
+    delay(1000);
+    }
+}
+
+void Forward(){
+  digitalWrite(12, HIGH);
+  analogWrite(10, 200);
+  digitalWrite(13, LOW);
+  analogWrite(11, 200);
+} 
