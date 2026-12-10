@@ -1,0 +1,50 @@
+#include <NewPing.h>
+
+//Define Variables
+#define TRIGGER_PIN  7  
+// Arduino pin tied to trigger(OUTPUT)
+#define ECHO_PIN     8  
+// Arduino pin tied to echo(INPUT)
+#define MAX_DISTANCE 200 
+// Maximum distance we want to ping
+#define DISTANCE 15
+// Minimum distance from sensor 
+
+//Define Object
+NewPing sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);
+int cur_distance;
+
+void setup() {
+  pinMode(TRIGGER_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(4, OUTPUT);
+  pinMode(12, OUTPUT); 
+  pinMode(13, OUTPUT);
+  Serial.begin(9600);
+}
+
+
+void loop() {
+  cur_distance = sonar.ping_cm();
+  delay(50);
+  if(cur_distance <= DISTANCE){
+    Serial.println("Too Close!! Distance < 8");
+    Serial.println(cur_distance);
+     if(cur_distance >= DISTANCE){
+    Forward();
+    delay(2000);
+  } 
+  else {
+    Serial.println("Current Distance:");
+    Serial.println(cur_distance);
+    delay(1000);
+  }
+  }
+}
+
+void Forward(){
+  digitalWrite(12, HIGH);
+  analogWrite(10, 200);
+  digitalWrite(13, LOW);
+  analogWrite(11, 200);
+} 
