@@ -1,0 +1,81 @@
+
+#include <NewPing.h>
+
+#define TRIGGER_PIN 7
+#define ECHO_PIN 8
+#define MAX_DISTANCE 200
+#define DISTANCE 8
+
+#define LEFT_MOTOR 12
+#define RIGHT_MOTOR 13
+
+NewPing sonar(TRIGGER_PIN, ECHO_PIN, MAX_DISTANCE);
+
+int cur_distance;
+
+void setup() {
+  pinMode(LEFT_MOTOR, OUTPUT);
+  pinMode(RIGHT_MOTOR, OUTPUT);
+
+  pinMode(TRIGGER_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+
+  Stop();
+}
+
+void loop() {
+ 
+  cur_distance = sonar.ping_cm();
+  Serial.println(cur_distance);
+
+  // Move forward if path is clear
+  if (cur_distance == 0 || cur_distance > DISTANCE) {
+    Forward();
+  }
+
+  // Avoid obstacle
+  else {
+    Stop();
+    delay(200);
+
+    // Turn right
+    TurnRight();
+    delay(400);
+    Stop();
+    delay(200);
+
+    
+  }
+}
+
+// Move forward
+void Forward() {
+  digitalWrite(LEFT_MOTOR, HIGH);
+  analogWrite(10,200);
+  digitalWrite(RIGHT_MOTOR, HIGH);
+  analogWrite(11,200);
+}
+
+// Stop motors
+void Stop() {
+  digitalWrite(LEFT_MOTOR, LOW);
+  analogWrite(10,0);
+  digitalWrite(RIGHT_MOTOR, LOW);
+  analogWrite(11,0);
+}
+
+// Turn right
+void TurnRight() {
+  digitalWrite(LEFT_MOTOR, HIGH);
+  analogWrite(10,200);
+  digitalWrite(RIGHT_MOTOR, LOW);
+  analogWrite(11,0);
+}
+
+// Turn left
+void TurnLeft() {
+  digitalWrite(LEFT_MOTOR, LOW);
+  analogWrite(10,0);
+  digitalWrite(RIGHT_MOTOR, HIGH);
+  analogWrite(11,200);
+}
